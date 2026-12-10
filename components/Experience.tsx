@@ -95,7 +95,7 @@ export default function Experience() {
   return <div ref={root} className="site-shell">
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
-      <a className="wordmark" href="#top">BRIPP<span>®</span></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
+      <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
       <nav className="desktop-nav"><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
       <div className="nav-actions"><button className="bag-button" onClick={() => setBag(!bag)} aria-label="Open bag"><ShoppingBag size={17}/><sup>00</sup></button><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
     </header>
@@ -146,7 +146,7 @@ export default function Experience() {
 
       <section className="capsule" id="capsule"><div className="capsule-panel"><div className="capsule-photo"/><div className="capsule-shade"/><div className="capsule-content"><span className="eyebrow">004 / GRAPHIC STUDIES — SERIES 01</span><p>CULTURE. REIMAGINED.</p><h2>BEYOND<br/><i>THE FRAME.</i></h2><div className="capsule-bottom"><p>Limited graphic expressions.<br/>Independent visual worlds.</p><span>CAPSULE SERIES / IN DEVELOPMENT</span></div></div><div className="capsule-stamp">BRIPP<br/>GRAPHIC<br/>STUDIES</div></div><div className="capsule-note"><span>NOT THE WHOLE STORY.</span><p>Graphic capsules are one expression of BRIPP, not the definition of the label. Every release has its own point of view.</p></div></section>
 
-      <section className="closing"><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><h2 className="closing-logo">BRIPP<span>®</span></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
+      <section className="closing"><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><h2 className="closing-logo"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
     </main>
   </div>;
 }
