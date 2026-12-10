@@ -13,9 +13,9 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const looks = [
-  { n:"01", name:"FORM / 001", note:"THE EVERYDAY UNIFORM", image:"https://images.unsplash.com/photo-1523398002811-999ca8e2?auto=format&fit=crop&w=1200&q=85" },
+  { n:"01", name:"FORM / 001", note:"THE EVERYDAY UNIFORM", image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=85" },
   { n:"02", name:"FORM / 002", note:"VOLUME IN MOTION", image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" },
-  { n:"03", name:"FORM / 003", note:"AFTER HOURS", image:"https://images.unsplash.com/photo-1506629905607-d9c297d5a8?auto=format&fit=crop&w=1200&q=85" }
+  { n:"03", name:"FORM / 003", note:"AFTER HOURS", image:"https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=85" }
 ];
 
 function Sculpture() {
@@ -135,8 +135,8 @@ export default function Experience() {
         <div className="collection-head"><div><span className="eyebrow">03 / SELECTED FORMS</span><h2 className="collection-title">TAKE<br/><i>A LOOK.</i></h2></div><p>Objects for everyday movement.<br/>A considered uniform, never a uniform idea.</p></div>
         <div className="editorial-grid">
           <article className="editorial-card card-large"><div className="card-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1500&q=88" alt="Streetwear editorial look"/></div><div className="card-caption"><span>01 — THE EVERYDAY UNIFORM</span><span>EXPLORE FORM ↗</span></div></article>
-          <article className="editorial-card card-small"><div className="card-image"><img src="https://images.unsplash.com/photo-1523398002811-999ca8e2?auto=format&fit=crop&w=1200&q=88" alt="Contemporary streetwear silhouette"/></div><div className="card-caption"><span>02 — VOLUME STUDY</span><span>EXPLORE FORM ↗</span></div></article>
-          <article className="editorial-card card-small"><div className="card-image"><img src="https://images.unsplash.com/photo-1506629905607-d9c297d5a8?auto=format&fit=crop&w=1200&q=88" alt="Minimal fashion portrait"/></div><div className="card-caption"><span>03 — AFTER HOURS</span><span>EXPLORE FORM ↗</span></div></article>
+          <article className="editorial-card card-small"><div className="card-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=88" alt="Contemporary streetwear silhouette"/></div><div className="card-caption"><span>02 — VOLUME STUDY</span><span>EXPLORE FORM ↗</span></div></article>
+          <article className="editorial-card card-small"><div className="card-image"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1200&q=88" alt="Minimal fashion portrait"/></div><div className="card-caption"><span>03 — AFTER HOURS</span><span>EXPLORE FORM ↗</span></div></article>
         </div>
         <div className="collection-foot"><span>THE FIRST STUDY / COMING INTO FORM</span><span>01 — 03</span></div>
       </section>
