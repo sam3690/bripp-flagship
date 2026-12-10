@@ -10,18 +10,18 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const looks = [
-  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=90", note:"A considered uniform. No unnecessary noise." },
-  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=90", note:"Graphic expression with a point of view." },
-  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1800&q=90", note:"Built for movement. Made to be noticed." },
-  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"https://images.unsplash.com/photo-1520975958225-9e3f4c5b2f2d?auto=format&fit=crop&w=1800&q=90", note:"Familiar forms, seen from another angle." }
+  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/You%20Like%20What%20You%20Like%20%E2%80%94%20BRIPP%20Editorial-1.png", note:"A considered uniform. No unnecessary noise." },
+  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Wear%20It%20Without%20Apology-2.png", note:"Graphic expression with a point of view." },
+  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Wear%20It%20Without%20Apology-4.png", note:"Built for movement. Made to be noticed." },
+  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Gemini_Generated_Image_ngfp83ngfp83ngfp.jpeg", note:"Familiar forms, seen from another angle." }
 ];
 
 const products = [
-  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85", tag:"CORE FORMS" },
-  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85", tag:"CORE FORMS" },
-  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85", tag:"OBJECTS IN MOTION" },
-  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=1000&q=85", tag:"GRAPHIC STUDIES" }
+  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Built%20Different.png", tag:"CORE FORMS" },
+  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Not%20Made%20to%20Fit%20In.png", tag:"GRAPHIC STUDIES" },
+  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/Built%20Different_%20Concrete%20Shadows.png", tag:"CORE FORMS" },
+  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/Built%20Different_%20Creative%20Culture%20Portrait.png", tag:"OBJECTS IN MOTION" },
+  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Built%20Different%20Editorial%20Poster.png", tag:"GRAPHIC STUDIES" }
 ];
 
 export default function Experience() {
