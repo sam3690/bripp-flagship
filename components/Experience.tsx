@@ -72,7 +72,7 @@ export default function Experience() {
   useGSAP(() => {
     if (!root.current) return;
     const lenis = new Lenis({ duration:1.15, smoothWheel:!reduced, syncTouch:false });
-    lenis.on("scroll", ScrollTrigger.update);
+    lenis.on("scroll", () => ScrollTrigger.update());
     const tick=(time:number)=>lenis.raf(time*1000);
     gsap.ticker.add(tick); gsap.ticker.lagSmoothing(0);
     const ctx=gsap.context(()=>{
