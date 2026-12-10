@@ -1,8 +1,8 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Environment, Float, MeshTransmissionMaterial, Text } from "@react-three/drei";
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Environment, Float } from "@react-three/drei";
+import { Suspense, useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { ArrowDown, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import gsap from "gsap";
@@ -13,7 +13,7 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const looks = [
-  { n:"01", name:"FORM / 001", note:"THE EVERYDAY UNIFORM", image:"https://images.unsplash.com/photo-1523398002811-999ca8데0?auto=format&fit=crop&w=1200&q=85" },
+  { n:"01", name:"FORM / 001", note:"THE EVERYDAY UNIFORM", image:"https://images.unsplash.com/photo-1523398002811-999ca8e2?auto=format&fit=crop&w=1200&q=85" },
   { n:"02", name:"FORM / 002", note:"VOLUME IN MOTION", image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1200&q=85" },
   { n:"03", name:"FORM / 003", note:"AFTER HOURS", image:"https://images.unsplash.com/photo-1506629905607-d9c297d5a8?auto=format&fit=crop&w=1200&q=85" }
 ];
