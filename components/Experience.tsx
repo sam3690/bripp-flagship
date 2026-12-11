@@ -179,5 +179,6 @@ export default function Experience() {
 
       <section className="closing"><TransmissionField/><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><span className="closing-signal-hint">MOVE TO DISTORT <i>·</i> CLICK TO TRANSMIT</span><h2 className="closing-logo"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
     </main>
+  <CartDrawer open={cartOpen} onClose={closeCart}/>
   </div>;
 }
