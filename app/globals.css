@@ -2293,3 +2293,59 @@ footer button {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Interactive transmission field: cursor-reactive pixels and click shockwaves. */
+.closing {
+    cursor: crosshair;
+}
+.closing-signal-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.closing-top,
+.closing-center,
+.closing footer {
+    z-index: 2;
+}
+.closing-center {
+    position: relative;
+}
+.closing-signal-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 30px;
+    color: rgba(232,229,220,.5);
+    font: 8px/1.5 var(--mono);
+    letter-spacing: .18em;
+    transition: color .3s, letter-spacing .3s;
+}
+.closing-signal-hint i {
+    color: #e8e5dc;
+    font-style: normal;
+}
+.closing:hover .closing-signal-hint {
+    color: rgba(232,229,220,.88);
+    letter-spacing: .22em;
+}
+.closing-center > p,
+.closing-logo,
+.closing-center > a {
+    position: relative;
+    z-index: 2;
+}
+@media (max-width: 850px) {
+    .closing { cursor: auto; }
+    .closing-signal-hint {
+        margin-top: 22px;
+        font-size: 7px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .closing-signal-hint { transition: none; }
+}
