@@ -1,12 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { ShoppingBag, X } from "lucide-react";
 import type { Product } from "@/lib/store";
 import { useStorefront } from "@/components/StorefrontProvider";
 
-export default function QuickAddButton({ slug, product }: { slug: string; product?: Product }) {
+export default function QuickAddButton({ product }: { product?: Product }) {
   const { addItem } = useStorefront();
   const [open, setOpen] = useState(false);
   const [size, setSize] = useState(product?.sizes[0] ?? "");
@@ -21,7 +20,7 @@ export default function QuickAddButton({ slug, product }: { slug: string; produc
   }
 
   return <div className="quick-add-wrap">
-    <button className="quick-add-icon" type="button" aria-label={`Quick add ${product?.name ?? "visual study"}`} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+    <button className="quick-add-icon" type="button" aria-label={product ? `Add ${product.name} to bag` : "Product not yet available"} aria-expanded={open} onClick={() => setOpen((value) => !value)}>
       {open ? <X size={17}/> : <ShoppingBag size={17}/>}
     </button>
     {open && <div className="quick-add-panel" role="dialog" aria-label="Quick add options">
@@ -31,9 +30,8 @@ export default function QuickAddButton({ slug, product }: { slug: string; produc
         <label>COLOUR<select value={color} onChange={(event) => setColor(event.target.value)}>{product.colors.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
         <button type="button" className="quick-add-submit" onClick={add}>{added ? "ADDED ✓" : "ADD TO BAG +"}</button>
       </> : <>
-        <span>VISUAL STUDY / NOT RELEASED</span>
-        <p>Sizes, colours and pricing will appear here once this piece is confirmed for release.</p>
-        <Link href={`/products/${slug}`} onClick={() => setOpen(false)}>VIEW STUDY ↗</Link>
+        <span>NOT AVAILABLE TO ORDER</span>
+        <p>This piece is still a visual study. Add-to-bag will be enabled when its release details are confirmed.</p>
       </>}
     </div>}
   </div>;
