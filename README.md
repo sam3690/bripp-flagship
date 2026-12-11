@@ -30,8 +30,8 @@ Import this repository into Vercel. No environment variables are required for th
 ## Asset status
 All editorial photography is temporary stock imagery used to establish layout and art direction. It is not BRIPP product photography and does not represent actual products. Replace it with approved campaign imagery, garment photographs and the supplied master wordmark before launch. The official logo must be integrated as an asset, not recreated with a typeface.
 
-## Important scope boundary
-This is an experience prototype, not a production commerce store. Product records, variants, sizing, stock, cart persistence, checkout, payment integration, shipping, returns, legal pages, analytics, final brand assets and end-to-end testing remain to be implemented. The visible bag panel is a visual placeholder and does not add products or process orders.
+## Commerce foundation
+The branch now includes a configurable preorder commerce foundation: product catalogue configuration (`lib/store.ts`), product detail routes, browser-persisted cart, fixed-fee shipping configuration, customer details form and WhatsApp click-to-chat order request. The product catalogue intentionally starts empty and checkout remains disabled until approved product records and a flat delivery fee are configured. WhatsApp opens a prefilled message; the customer must press Send. This is not a payment gateway or an order database.
 
 ## Quality checks
-Run `npm run build` locally after pulling changes. Test the experience on desktop and mobile, including a device without WebGL support and a reduced-motion preference. Optimize and self-host approved images before public launch.
+Run `npm run lint` and `npm run build` locally after pulling changes. Test the experience and commerce flow on desktop and mobile, including a device without WebGL support and a reduced-motion preference. Verify product variants, cart persistence, fixed delivery fee and the WhatsApp handoff using real catalogue data before public launch. Optimize and self-host approved images before public launch.
