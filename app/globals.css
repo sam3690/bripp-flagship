@@ -2716,3 +2716,73 @@ footer button {
 .study-release-panel>span { color:#bdb9b0; font:8px var(--mono); letter-spacing:.1em; }
 .study-release-panel p { margin:0; color:#aaa69e; font-size:11px; line-height:1.8; }
 .study-release-panel a { width:fit-content; color:var(--paper); font:9px var(--mono); letter-spacing:.08em; text-decoration:none; border-bottom:1px solid var(--line); padding-bottom:7px; }
+
+/* Product detail image viewer: multi-image thumbnails and cursor-following magnification. */
+.product-zoom-frame {
+  position:relative;
+  overflow:hidden;
+  aspect-ratio: .82;
+  cursor:zoom-in;
+  background:#242421;
+}
+.product-zoom-frame img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  transition:transform .18s ease-out;
+  will-change:transform;
+}
+.product-zoom-frame.is-zoomed img {
+  transform:scale(2.15);
+}
+.product-zoom-hint {
+  position:absolute;
+  right:14px;
+  bottom:14px;
+  z-index:2;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 12px;
+  color:var(--paper);
+  background:rgba(17,17,15,.78);
+  border:1px solid rgba(232,229,220,.3);
+  font:8px var(--mono);
+  letter-spacing:.1em;
+  pointer-events:none;
+}
+.product-zoom-hint span { font-size:16px; line-height:.7; }
+.product-gallery-thumbnails {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(76px,1fr));
+  gap:9px;
+  margin-top:10px;
+}
+.product-gallery-thumbnails button {
+  aspect-ratio:1;
+  padding:0;
+  overflow:hidden;
+  border:1px solid rgba(232,229,220,.18);
+  background:#242421;
+  opacity:.62;
+  cursor:pointer;
+  transition:opacity .2s,border-color .2s;
+}
+.product-gallery-thumbnails button.active,
+.product-gallery-thumbnails button:hover {
+  opacity:1;
+  border-color:var(--paper);
+}
+.product-gallery-thumbnails img {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+@media(max-width:850px) {
+  .product-zoom-frame { aspect-ratio:.9; cursor:zoom-in; }
+  .product-zoom-frame.is-zoomed { cursor:zoom-out; }
+}
+@media(hover:none) {
+  .product-zoom-frame.is-zoomed img { transform:scale(1.8); }
+}
