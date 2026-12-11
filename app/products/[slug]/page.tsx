@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import StoreShell from "@/components/StoreShell";
+import ProductDetailShell from "@/components/ProductDetailShell";
 import ProductPurchase from "@/components/ProductPurchase";
 import ProductImageGallery from "@/components/ProductImageGallery";
 import { getProduct } from "@/lib/store";
@@ -13,8 +13,8 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   if (!product && !study) notFound();
 
   if (product) {
-    return <StoreShell>
-      <div className="store-breadcrumb"><Link href="/#collection">COLLECTION</Link> / {product.name}</div>
+    return <ProductDetailShell>
+      <div className="product-page-breadcrumb"><Link href="/#collection">COLLECTION</Link><span>/</span>{product.name}</div>
       <section className="product-detail">
         <ProductImageGallery images={product.images} name={product.name}/>
         <div className="product-detail-copy">
@@ -27,11 +27,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <div className="product-terms"><span>01 / FIT & FABRIC</span><p>Product-specific fabric, measurements and care information are listed with this release.</p><span>02 / PREORDER PROCESS</span><p>{product.preorder ? "Your selection is sent to BRIPP on WhatsApp. We confirm the order, delivery fee and dispatch window with you before it is accepted." : "Availability and dispatch are confirmed with BRIPP on WhatsApp."}</p></div>
         </div>
       </section>
-    </StoreShell>;
+    </ProductDetailShell>;
   }
 
-  return <StoreShell>
-    <div className="store-breadcrumb"><Link href="/#collection">COLLECTION</Link> / VISUAL STUDY {study!.number}</div>
+  return <ProductDetailShell>
+    <div className="product-page-breadcrumb"><Link href="/#collection">COLLECTION</Link><span>/</span>VISUAL STUDY {study!.number}</div>
     <section className="product-detail study-detail">
       <ProductImageGallery images={study!.images} name={study!.name}/>
       <div className="product-detail-copy">
@@ -48,5 +48,5 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="product-terms"><span>01 / WHAT YOU ARE VIEWING</span><p>A concept study from BRIPP's developing collection. The final product may differ from this visual.</p><span>02 / PREORDER</span><p>Preorders will open only when product specifications, pricing and dispatch terms are confirmed.</p></div>
       </div>
     </section>
-  </StoreShell>;
+  </ProductDetailShell>;
 }
