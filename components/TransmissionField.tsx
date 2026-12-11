@@ -19,6 +19,8 @@ export default function TransmissionField() {
     const canvas = canvasRef.current;
     const ctx = canvas?.getContext("2d", { alpha: true });
     if (!canvas || !ctx) return;
+    const surface = canvas.parentElement;
+    if (!surface) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let width = 0;
@@ -136,18 +138,18 @@ export default function TransmissionField() {
 
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
-    canvas.addEventListener("pointermove", onMove, { passive: true });
-    canvas.addEventListener("pointerleave", onLeave);
-    canvas.addEventListener("pointerdown", onDown, { passive: true });
+    surface.addEventListener("pointermove", onMove, { passive: true });
+    surface.addEventListener("pointerleave", onLeave);
+    surface.addEventListener("pointerdown", onDown, { passive: true });
     resize();
 
     if (!reducedMotion) frame = window.requestAnimationFrame(animate);
 
     return () => {
       observer.disconnect();
-      canvas.removeEventListener("pointermove", onMove);
-      canvas.removeEventListener("pointerleave", onLeave);
-      canvas.removeEventListener("pointerdown", onDown);
+      surface.removeEventListener("pointermove", onMove);
+      surface.removeEventListener("pointerleave", onLeave);
+      surface.removeEventListener("pointerdown", onDown);
       window.cancelAnimationFrame(frame);
     };
   }, []);
