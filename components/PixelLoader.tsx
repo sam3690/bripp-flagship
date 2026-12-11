@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 const PIXELS = Array.from({ length: 96 }, (_, index) => {
@@ -11,20 +11,37 @@ const PIXELS = Array.from({ length: 96 }, (_, index) => {
   return { index, delay: Math.round(distance * 34 + ((row * 7 + column * 11) % 5) * 22) };
 }).sort((a, b) => a.delay - b.delay);
 
-const SESSION_KEY = "bripp-intro-loader-seen";
+const SESSION_KEY = "bripp-intro-loader-seen-v2";
 
 export default function PixelLoader() {
   const [visible, setVisible] = useState(false);
+  const started = useRef(false);
 
   useEffect(() => {
-    try {
-      if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
-      window.sessionStorage.setItem(SESSION_KEY, "1");
-    } catch {
-      // If session storage is unavailable, the intro still runs for this visit.
+    // React Strict Mode can replay effects in development. Guard the effect itself,
+    // but deliberately replay the intro on every localhost page load for testing.
+    if (started.current) return;
+    started.current = true;
+
+    const isLocalDevelopment = process.env.NODE_ENV === "development";
+    if (!isLocalDevelopment) {
+      try {
+        if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
+      } catch {
+        // If session storage is unavailable, the intro still runs for this visit.
+      }
     }
 
     setVisible(true);
+
+    if (!isLocalDevelopment) {
+      try {
+        window.sessionStorage.setItem(SESSION_KEY, "1");
+      } catch {
+        // The intro remains visible even when session storage is unavailable.
+      }
+    }
+
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timeout = window.setTimeout(() => setVisible(false), reduced ? 450 : 7300);
     return () => window.clearTimeout(timeout);
