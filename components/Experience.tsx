@@ -163,10 +163,10 @@ export default function Experience() {
         <div className="product-rail" ref={rail}>
           {VISUAL_STUDIES.map((product) => <article className="product-tile" key={product.slug}>
             <Link className="product-study-link" href={`/products/${product.slug}`} aria-label={`View ${product.name} study`}>
-              <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">{product.number}</span><span className="product-open">VIEW STUDY ↗</span></div>
+              <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">{product.number}</span><span className="product-open">VIEW PIECE ↗</span></div>
               <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
             </Link>
-            <QuickAddButton slug={product.slug} product={PRODUCTS.find((item) => item.slug === product.slug && item.active)}/>
+            <QuickAddButton product={PRODUCTS.find((item) => item.slug === product.slug && item.active)}/>
           </article>)}
         </div>
         <div className="collection-foot"><span>01 — 05 / VISUAL PRODUCT STUDIES</span><span>PRODUCT PHOTOGRAPHY & RELEASE DETAILS COMING SOON</span></div>
