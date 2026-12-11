@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useStorefront } from "@/components/StorefrontProvider";
 import QuickAddButton from "@/components/QuickAddButton";
 import { VISUAL_STUDIES } from "@/lib/studies";
+import { PRODUCTS } from "@/lib/store";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -165,7 +166,7 @@ export default function Experience() {
               <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">{product.number}</span><span className="product-open">VIEW STUDY ↗</span></div>
               <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
             </Link>
-            <QuickAddButton slug={product.slug}/>
+            <QuickAddButton slug={product.slug} product={PRODUCTS.find((item) => item.slug === product.slug && item.active)}/>
           </article>)}
         </div>
         <div className="collection-foot"><span>01 — 05 / VISUAL PRODUCT STUDIES</span><span>PRODUCT PHOTOGRAPHY & RELEASE DETAILS COMING SOON</span></div>
