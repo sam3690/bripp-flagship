@@ -13,6 +13,7 @@ export type Product = {
   preorder: boolean;
   active: boolean;
   dispatchWindow: string;
+  demo?: boolean;
 };
 
 // Demo mode keeps the complete shopping journey testable while final product data is prepared.
@@ -39,6 +40,7 @@ const DEMO_PRODUCTS: Product[] = VISUAL_STUDIES.map((study, index) => ({
   preorder: true,
   active: true,
   dispatchWindow: "DEMO ONLY / NOT A FINAL DISPATCH PROMISE",
+  demo: true,
 }));
 
 // All values above are fixtures for testing only, never approved retail information.
