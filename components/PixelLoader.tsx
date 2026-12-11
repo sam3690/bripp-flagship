@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 
 const PIXELS = Array.from({ length: 96 }, (_, index) => {
@@ -15,31 +15,33 @@ const SESSION_KEY = "bripp-intro-loader-seen-v2";
 
 export default function PixelLoader() {
   const [visible, setVisible] = useState(false);
+  const started = useRef(false);
+
   useEffect(() => {
-    // Always replay on localhost. In production, show once per browser session.
+    // Prevent React Strict Mode's effect replay from cancelling/restarting the intro.
+    if (started.current) return;
+    started.current = true;
+
     const isLocalDevelopment = process.env.NODE_ENV === "development";
-    if (!isLocalDevelopment) {
-      try {
-        if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
-      } catch {
-        // If session storage is unavailable, the intro still runs for this visit.
-      }
+    const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+    const isHardReload = navigationEntry?.type === "reload";
+
+    try {
+      const alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
+      // In dev, a genuine browser reload is an intentional way to preview the loader.
+      // Client-side navigation back to home is not a reload and must never replay it.
+      if (alreadySeen && !(isLocalDevelopment && isHardReload)) return;
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // If storage is unavailable, show the intro for this mount.
     }
 
     setVisible(true);
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timeout = window.setTimeout(() => {
-      setVisible(false);
-      if (!isLocalDevelopment) {
-        try {
-          window.sessionStorage.setItem(SESSION_KEY, "1");
-        } catch {
-          // The intro remains usable even when session storage is unavailable.
-        }
-      }
-    }, reduced ? 450 : 7300);
-    return () => window.clearTimeout(timeout);
+    // Do not clear this timer in the Strict Mode simulated cleanup. The ref above
+    // guarantees a single timer, and the intro counts as seen once it has started.
+    window.setTimeout(() => setVisible(false), reduced ? 450 : 7300);
   }, []);
 
   if (!visible) return null;
