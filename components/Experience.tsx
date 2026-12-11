@@ -10,18 +10,23 @@ import Lenis from "lenis";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const looks = [
-  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/You%20Like%20What%20You%20Like%20%E2%80%94%20BRIPP%20Editorial-1.png", note:"A considered uniform. No unnecessary noise." },
-  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Wear%20It%20Without%20Apology-2.png", note:"Graphic expression with a point of view." },
-  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Wear%20It%20Without%20Apology-4.png", note:"Built for movement. Made to be noticed." },
-  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/Gemini_Generated_Image_ngfp83ngfp83ngfp.jpeg", note:"Familiar forms, seen from another angle." }
+  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"/12-10-26-BRIPP brand media/BRIPP_Instagram_Feed_1080.png", note:"A considered uniform. No unnecessary noise." },
+  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"/12-10-26-BRIPP brand media/Gemini_Generated_Image_g6l7dxg6l7dxg6l7 (1).jpeg", note:"Graphic expression with a point of view." },
+  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"/12-10-26-BRIPP brand media/Gemini_Generated_Image_ngfp83ngfp83ngfp.jpeg", note:"Built for movement. Made to be noticed." },
+  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"/12-10-26-BRIPP brand media/BRIPP_Instagram_Feed_1080.png", note:"Familiar forms, seen from another angle." }
 ];
 
 const products = [
-  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Built%20Different.png", tag:"CORE FORMS" },
-  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Not%20Made%20to%20Fit%20In.png", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/Built%20Different_%20Concrete%20Shadows.png", tag:"CORE FORMS" },
-  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/Built%20Different_%20Creative%20Culture%20Portrait.png", tag:"OBJECTS IN MOTION" },
-  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/brippimagesgenerations/BRIPP_%20Built%20Different%20Editorial%20Poster.png", tag:"GRAPHIC STUDIES" }
+  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"/designpics/IMG_2928.jpeg", tag:"CORE FORMS" },
+  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"/designpics/IMG_2929.jpeg", tag:"GRAPHIC STUDIES" },
+  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"/designpics/IMG_2930.webp", tag:"CORE FORMS" },
+  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"/designpics/IMG_2931.jpeg", tag:"OBJECTS IN MOTION" },
+  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"/designpics/IMG_2932.jpeg", tag:"GRAPHIC STUDIES" },
+  { name:"FORM / 006", type:"CORE PIECE", image:"/designpics/IMG_2933.jpeg", tag:"CORE FORMS" },
+  { name:"STUDY / 007", type:"GRAPHIC PIECE", image:"/designpics/IMG_2934.jpeg", tag:"GRAPHIC STUDIES" },
+  { name:"FORM / 008", type:"CORE PIECE", image:"/designpics/IMG_2935.jpeg", tag:"CORE FORMS" },
+  { name:"OBJECT / 009", type:"CAPSULE PIECE", image:"/designpics/IMG_2936.jpeg", tag:"OBJECTS IN MOTION" },
+  { name:"STUDY / 010", type:"LIMITED PIECE", image:"/designpics/IMG_2937.jpeg", tag:"GRAPHIC STUDIES" }
 ];
 
 export default function Experience() {
@@ -95,7 +100,7 @@ export default function Experience() {
   return <div ref={root} className="site-shell">
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
-      <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
+      <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
       <nav className="desktop-nav"><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
       <div className="nav-actions"><button className="bag-button" onClick={() => setBag(!bag)} aria-label="Open bag"><ShoppingBag size={17}/><sup>00</sup></button><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
     </header>
