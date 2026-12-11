@@ -2349,3 +2349,152 @@ footer button {
 @media (prefers-reduced-motion: reduce) {
     .closing-signal-hint { transition: none; }
 }
+
+
+/* Mobile runway refinement: centered snap slides, shorter viewport-aware panels. */
+@media (max-width: 850px) {
+    .runway {
+        padding-bottom: 18px;
+    }
+
+    .runway-track {
+        width: 100%;
+        padding-inline: 6vw;
+        box-sizing: border-box;
+        gap: 3vw;
+        scroll-padding-inline: 6vw;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .runway-intro,
+    .runway-outro,
+    .runway-look {
+        width: 88vw;
+        height: clamp(460px, 72svh, 640px);
+        min-height: 0;
+        flex: 0 0 88vw;
+        scroll-snap-align: center;
+        scroll-snap-stop: always;
+        box-sizing: border-box;
+    }
+
+    .runway-intro,
+    .runway-outro {
+        padding: 9vh 7vw;
+    }
+
+    .runway-intro h2,
+    .runway-outro h2 {
+        font-size: clamp(70px, 17vw, 120px);
+        line-height: .82;
+        margin: 34px 0 28px;
+        overflow-wrap: normal;
+    }
+
+    .runway-intro p {
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .runway-hint {
+        margin-top: auto;
+        padding-top: 38px;
+        gap: 8px;
+        font-size: 7px;
+        letter-spacing: .07em;
+    }
+
+    .runway-look-top {
+        top: 22px;
+        left: 6vw;
+        right: 6vw;
+        gap: 12px;
+        align-items: flex-start;
+        font-size: 7px;
+        line-height: 1.5;
+    }
+
+    .runway-look-top span:last-child {
+        max-width: 48%;
+        text-align: right;
+    }
+
+    .runway-look-bottom {
+        left: 6vw;
+        right: 6vw;
+        bottom: 42px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+    }
+
+    .runway-look-bottom > div {
+        max-width: 100%;
+    }
+
+    .runway-look-bottom span {
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    .runway-look-bottom h3 {
+        max-width: 100%;
+        font-size: clamp(48px, 12vw, 76px);
+        line-height: .86;
+        margin-top: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .runway-look-bottom button {
+        margin-top: 0;
+        padding-bottom: 9px;
+        font-size: 7px;
+        gap: 10px;
+    }
+
+    .runway-look-index {
+        right: 5vw;
+        top: 48%;
+        font-size: 7px;
+    }
+
+    .runway-mobile-controls {
+        padding: 16px 6vw 0;
+        min-height: 42px;
+    }
+
+    .runway-mobile-controls > span {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 7px;
+    }
+
+    .runway-mobile-controls > span b {
+        color: var(--paper);
+        font-weight: 700;
+    }
+
+    .runway-mobile-controls button {
+        width: 36px;
+        height: 36px;
+    }
+}
+
+@media (max-width: 380px) {
+    .runway-intro h2,
+    .runway-outro h2 {
+        font-size: clamp(64px, 16vw, 78px);
+    }
+
+    .runway-look-bottom h3 {
+        font-size: clamp(46px, 11.5vw, 58px);
+    }
+
+    .runway-look-bottom button {
+        font-size: 6px;
+        letter-spacing: .04em;
+    }
+}
