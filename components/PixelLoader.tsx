@@ -16,7 +16,7 @@ export default function PixelLoader() {
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timeout = window.setTimeout(() => setVisible(false), reduced ? 450 : 1900);
+    const timeout = window.setTimeout(() => setVisible(false), reduced ? 450 : 2250);
     return () => window.clearTimeout(timeout);
   }, []);
 
