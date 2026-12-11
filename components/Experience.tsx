@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useStorefront } from "@/components/StorefrontProvider";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -37,7 +39,7 @@ export default function Experience() {
   const runwayTrack = useRef<HTMLDivElement>(null);
   const [activeLook, setActiveLook] = useState(0);
   const [menu, setMenu] = useState(false);
-  const [bag, setBag] = useState(false);
+  const { count } = useStorefront();
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -113,7 +115,6 @@ export default function Experience() {
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     setMenu(false);
-    setBag(false);
   };
   const moveRail = (direction: number) => {
     rail.current?.scrollBy({ left: direction * Math.min(460, rail.current.clientWidth * .78), behavior: reduced ? "auto" : "smooth" });
@@ -129,11 +130,10 @@ export default function Experience() {
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
-      <nav className="desktop-nav"><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
-      <div className="nav-actions"><button className="bag-button" onClick={() => setBag(!bag)} aria-label="Open bag"><ShoppingBag size={17}/><sup>00</sup></button><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
+      <nav className="desktop-nav"><Link href="/shop">SHOP</Link><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
+      <div className="nav-actions"><Link className="bag-button" href="/cart" aria-label="Open bag"><ShoppingBag size={17}/><sup>{String(count).padStart(2, "0")}</sup></Link><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
     </header>
-    {menu && <div className="menu-overlay"><button onClick={() => jump("collection")}>COLLECTION ↗</button><button onClick={() => jump("runway")}>THE RUNWAY ↗</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES ↗</button></div>}
-    {bag && <div className="bag-panel"><button className="bag-close" onClick={() => setBag(false)}><X/></button><span className="eyebrow">YOUR SELECTION / 00</span><h3>NOTHING<br/><i>IN HERE.</i></h3><p>Product releases will appear here as collections take shape.</p><button className="text-link" onClick={() => jump("collection")}>EXPLORE THE COLLECTION <ArrowUpRight size={15}/></button></div>}
+    {menu && <div className="menu-overlay"><Link href="/shop" onClick={() => setMenu(false)}>SHOP ↗</Link><button onClick={() => jump("collection")}>COLLECTION ↗</button><button onClick={() => jump("runway")}>THE RUNWAY ↗</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES ↗</button></div>}
 
     <main>
       <section className="hero" id="top">
