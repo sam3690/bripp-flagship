@@ -16,10 +16,17 @@ export default function CheckoutPage() {
   const lines = useMemo(() => items.map((line) => ({ line, product: getProductForLine(line) })).filter((item) => item.product), [items, getProductForLine]);
   const subtotal = lines.reduce((sum, item) => sum + item.product!.pricePkr * item.line.quantity, 0);
   const fee = STORE_CONFIG.deliveryFeePkr;
-  const valid = name.trim() && phone.trim().length >= 7 && city.trim() && address.trim() && lines.length > 0 && fee !== null;
+  const valid = Boolean(
+    name.trim() &&
+    phone.trim().replace(/[^\d+]/g, "").length >= 10 &&
+    city.trim() &&
+    address.trim() &&
+    lines.length > 0 &&
+    fee !== null
+  );
 
   function sendToWhatsApp() {
-    if (!valid) return;
+    if (!valid || fee === null) return;
     const reference = "BR-" + Date.now().toString().slice(-8);
     const orderLines = lines.map(({ line, product }) =>
       `• ${product!.name} | Size: ${line.size} | Colour: ${line.color} | Qty: ${line.quantity} | ${formatPkr(product!.pricePkr * line.quantity)}`
@@ -31,8 +38,8 @@ export default function CheckoutPage() {
       orderLines,
       "",
       `Subtotal: ${formatPkr(subtotal)}`,
-      `Flat delivery: ${formatPkr(fee!)}`,
-      `Estimated total: ${formatPkr(subtotal + fee!)}`,
+      `Flat delivery: ${formatPkr(fee)}`,
+      `Estimated total: ${formatPkr(subtotal + fee)}`,
       "",
       `Name: ${name.trim()}`,
       `Customer WhatsApp: ${phone.trim()}`,
@@ -42,7 +49,7 @@ export default function CheckoutPage() {
       "",
       "Please confirm preorder availability, dispatch window and payment instructions."
     ].filter(Boolean).join("\n");
-    window.location.href = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`;
+    window.location.assign(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}`);
   }
 
   return <StoreShell>
@@ -51,7 +58,7 @@ export default function CheckoutPage() {
       <div className="checkout-layout"><form className="checkout-form" onSubmit={(event) => { event.preventDefault(); sendToWhatsApp(); }}>
         <span>01 / DELIVERY DETAILS</span>
         <label>FULL NAME<input required value={name} onChange={(event) => setName(event.target.value)} autoComplete="name"/></label>
-        <label>WHATSAPP NUMBER<input required type="tel" value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+92 3XX XXXXXXX" autoComplete="tel"/></label>
+        <label>WHATSAPP NUMBER<input required type="tel" minLength={10} value={phone} onChange={(event) => setPhone(event.target.value)} placeholder="+92 3XX XXXXXXX" autoComplete="tel"/></label>
         <label>CITY<input required value={city} onChange={(event) => setCity(event.target.value)}/></label>
         <label>FULL DELIVERY ADDRESS<textarea required value={address} onChange={(event) => setAddress(event.target.value)} rows={3}/></label>
         <label>ORDER NOTES / OPTIONAL<textarea value={notes} onChange={(event) => setNotes(event.target.value)} rows={2}/></label>
