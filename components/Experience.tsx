@@ -98,6 +98,39 @@ export default function Experience() {
   const moveRail = (direction: number) => {
     rail.current?.scrollBy({ left: direction * Math.min(460, rail.current.clientWidth * .78), behavior: reduced ? "auto" : "smooth" });
   };
+  const moveRunway = (direction: number) => {
+    const track = runwayTrack.current;
+    if (!track) return;
+    const slides = Array.from(track.children) as HTMLElement[];
+    const center = track.scrollLeft + track.clientWidth / 2;
+    let current = 0;
+    let nearest = Number.POSITIVE_INFINITY;
+    slides.forEach((slide, index) => {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const distance = Math.abs(slideCenter - center);
+      if (distance < nearest) { nearest = distance; current = index; }
+    });
+    const next = Math.max(0, Math.min(slides.length - 1, current + direction));
+    const target = slides[next];
+    track.scrollTo({
+      left: target.offsetLeft + target.offsetWidth / 2 - track.clientWidth / 2,
+      behavior: reduced ? "auto" : "smooth"
+    });
+    if (next > 0 && next <= looks.length) setActiveLook(next - 1);
+  };
+  const syncRunwayLook = () => {
+    const track = runwayTrack.current;
+    if (!track) return;
+    const center = track.scrollLeft + track.clientWidth / 2;
+    const slides = Array.from(track.children).slice(1, looks.length + 1) as HTMLElement[];
+    let nearestIndex = 0;
+    let nearest = Number.POSITIVE_INFINITY;
+    slides.forEach((slide, index) => {
+      const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
+      if (distance < nearest) { nearest = distance; nearestIndex = index; }
+    });
+    setActiveLook(nearestIndex);
+  };
 
   return <div ref={root} className="site-shell">\n    <PixelLoader />
     <div className="grain" aria-hidden="true" />
@@ -125,7 +158,7 @@ export default function Experience() {
       </section>
 
       <section className="runway" id="runway">
-        <div className="runway-track" ref={runwayTrack}>
+        <div className="runway-track" ref={runwayTrack} onScroll={syncRunwayLook}>
           <article className="runway-intro"><span className="eyebrow">002 / THE BRIPP RUNWAY</span><h2>WALK<br/><i>YOUR OWN.</i></h2><p>Four visual directions.<br/>One independent point of view.</p><span className="runway-hint"><ArrowRight size={15}/> SCROLL TO MOVE THROUGH THE LOOKS</span></article>
           {looks.map((look, i) => <article className="runway-look" key={look.n} aria-label={look.title}>
             <img src={look.image} alt={look.title + " editorial concept image"}/>
@@ -136,7 +169,7 @@ export default function Experience() {
           </article>)}
           <article className="runway-outro"><span className="eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>FIND<br/><i>YOUR FORM.</i></h2><button className="round-link" onClick={() => jump("collection")}>DISCOVER THE PIECES <ArrowDown size={14}/></button></article>
         </div>
-        <div className="runway-mobile-controls"><span>SWIPE TO EXPLORE</span><div><button onClick={() => moveRail(-1)} aria-label="Previous look"><ArrowLeft/></button><button onClick={() => moveRail(1)} aria-label="Next look"><ArrowRight/></button></div></div>
+        <div className="runway-mobile-controls"><span>SWIPE TO EXPLORE <b>{String(activeLook + 1).padStart(2, "0")}</b> / 04</span><div><button onClick={() => moveRunway(-1)} aria-label="Previous runway slide"><ArrowLeft/></button><button onClick={() => moveRunway(1)} aria-label="Next runway slide"><ArrowRight/></button></div></div>
       </section>
 
       <section className="collection" id="collection">
