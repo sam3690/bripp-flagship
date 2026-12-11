@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useStorefront } from "@/components/StorefrontProvider";
 import QuickAddButton from "@/components/QuickAddButton";
 import { VISUAL_STUDIES } from "@/lib/studies";
 import { PRODUCTS } from "@/lib/store";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
-import CartDrawer from "@/components/CartDrawer";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
@@ -32,7 +30,7 @@ export default function Experience() {
   const runwayTrack = useRef<HTMLDivElement>(null);
   const [activeLook, setActiveLook] = useState(0);
   const [menu, setMenu] = useState(false);
-  const { count, cartOpen, openCart, closeCart } = useStorefront();
+  
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -124,7 +122,7 @@ export default function Experience() {
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
       <nav className="desktop-nav"><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
-      <div className="nav-actions"><button className="bag-button" type="button" onClick={openCart} aria-label="Open bag"><ShoppingBag size={17}/><sup>{String(count).padStart(2, "0")}</sup></button><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
+      <div className="nav-actions"><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
     </header>
     {menu && <div className="menu-overlay"><button onClick={() => jump("collection")}>COLLECTION ↗</button><button onClick={() => jump("runway")}>THE RUNWAY ↗</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES ↗</button></div>}
 
@@ -177,6 +175,5 @@ export default function Experience() {
 
       <section className="closing"><TransmissionField/><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><span className="closing-signal-hint">MOVE TO DISTORT <i>·</i> CLICK TO TRANSMIT</span><h2 className="closing-logo"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
     </main>
-  <CartDrawer open={cartOpen} onClose={closeCart}/>
   </div>;
 }
