@@ -1,0 +1,45 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import type { CSSProperties } from "react";
+
+const PIXELS = Array.from({ length: 96 }, (_, index) => {
+  const columns = 12;
+  const row = Math.floor(index / columns);
+  const column = index % columns;
+  const distance = Math.hypot(column - 5.5, row - 3.5);
+  return { index, delay: Math.round(distance * 34 + ((row * 7 + column * 11) % 5) * 22) };
+}).sort((a, b) => a.delay - b.delay);
+
+export default function PixelLoader() {
+  const [visible, setVisible] = useState(true);
+
+  useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const timeout = window.setTimeout(() => setVisible(false), reduced ? 450 : 1900);
+    return () => window.clearTimeout(timeout);
+  }, []);
+
+  if (!visible) return null;
+
+  return (
+    <div className="pixel-loader" role="status" aria-label="Loading BRIPP">
+      <div className="pixel-loader-grid" aria-hidden="true">
+        {PIXELS.map(({ index, delay }) => (
+          <span
+            className="pixel-loader-cell"
+            key={index}
+            style={{ "--pixel-delay": `${delay}ms` } as CSSProperties}
+          />
+        ))}
+      </div>
+      <div className="pixel-loader-content">
+        <img src="/12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" />
+        <div className="pixel-loader-track"><span /></div>
+        <p>BUILT DIFFERENT <i>—</i> LOADING EXPERIENCE</p>
+      </div>
+      <span className="pixel-loader-coordinate">24° 51' N / 67° 00' E</span>
+      <span className="pixel-loader-index">BRIPP® / 001</span>
+    </div>
+  );
+}
