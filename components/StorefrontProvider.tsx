@@ -23,6 +23,7 @@ type StoreContextValue = {
 
 const StoreContext = createContext<StoreContextValue | null>(null);
 const STORAGE_KEY = "bripp-cart-v1";
+const MAX_LINE_QUANTITY = 10;
 
 export function StorefrontProvider({ children }: { children: React.ReactNode }) {
   const [items, setItems] = useState<CartLine[]>([]);
@@ -39,7 +40,7 @@ export function StorefrontProvider({ children }: { children: React.ReactNode }) 
           typeof line.color === "string" &&
           Number.isInteger(line.quantity) &&
           line.quantity > 0
-        ));
+        ).map((line) => ({ ...line, quantity: Math.min(MAX_LINE_QUANTITY, line.quantity) })));
       }
     } catch {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -55,12 +56,13 @@ export function StorefrontProvider({ children }: { children: React.ReactNode }) 
     items,
     count: items.reduce((sum, line) => sum + line.quantity, 0),
     addItem: (line) => setItems((current) => {
+      const quantity = Math.max(1, Math.min(MAX_LINE_QUANTITY, Math.floor(line.quantity)));
       const index = current.findIndex((item) =>
         item.productId === line.productId && item.size === line.size && item.color === line.color
       );
-      if (index < 0) return [...current, line];
+      if (index < 0) return [...current, { ...line, quantity }];
       return current.map((item, i) => i === index
-        ? { ...item, quantity: item.quantity + line.quantity }
+        ? { ...item, quantity: Math.min(MAX_LINE_QUANTITY, item.quantity + quantity) }
         : item
       );
     }),
@@ -68,7 +70,7 @@ export function StorefrontProvider({ children }: { children: React.ReactNode }) 
       quantity < 1
         ? current.filter((line) => !(line.productId === productId && line.size === size && line.color === color))
         : current.map((line) => line.productId === productId && line.size === size && line.color === color
-          ? { ...line, quantity: Math.min(10, quantity) }
+          ? { ...line, quantity: Math.min(MAX_LINE_QUANTITY, Math.floor(quantity)) }
           : line
         )
     ),
