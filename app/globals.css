@@ -2583,6 +2583,9 @@ footer button {
 }
 .store-wordmark span { font: 9px var(--mono); vertical-align: top; }
 .store-header nav { display:flex; gap:30px; }
+.store-header nav a,.menu-overlay a { color:inherit; text-decoration:none; transition:opacity .25s; }
+.store-header nav a:hover,.menu-overlay a:hover { opacity:.6; }
+.store-bag { text-decoration:none; color:inherit; }
 .store-header nav a,.store-bag,.store-footer,.store-eyebrow,.store-breadcrumb,
 .preorder-label,.store-product-meta small,.cart-summary>span,.cart-summary>div,
 .checkout-form>span,.checkout-form label,.product-terms>span,.preorder-note {
