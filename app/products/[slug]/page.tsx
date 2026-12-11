@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ProductDetailShell from "@/components/ProductDetailShell";
 import ProductPurchase from "@/components/ProductPurchase";
 import ProductImageGallery from "@/components/ProductImageGallery";
-import { getProduct } from "@/lib/store";
+import { DEMO_MODE, getProduct } from "@/lib/store";
 import { getVisualStudy } from "@/lib/studies";
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -18,10 +18,10 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <section className="product-detail">
         <ProductImageGallery images={product.images} name={product.name}/>
         <div className="product-detail-copy">
-          <span className="store-eyebrow">{product.category} / PREORDER</span>
+          <span className="store-eyebrow">{product.category} / {DEMO_MODE ? "DEMO LISTING" : "PREORDER"}</span>
           <h1>{product.name}</h1>
-          <strong>PKR {product.pricePkr.toLocaleString("en-PK")}</strong>
-          <p>{product.description}</p>
+          <strong>{DEMO_MODE ? "DEMO PRICE · " : "PKR "}{product.pricePkr.toLocaleString("en-PK")}{DEMO_MODE ? " PKR" : ""}</strong>
+          <p>{product.description}</p>{DEMO_MODE && <p className="demo-disclaimer">SAMPLE PRODUCT DATA ONLY. THIS IS NOT A FINAL BRIPP RELEASE OR RETAIL PRICE.</p>}
           <p className="preorder-note">{product.preorder ? "MADE TO ORDER / " : "READY TO SHIP / "}{product.dispatchWindow}</p>
           <ProductPurchase product={product}/>
           <div className="product-terms"><span>01 / FIT & FABRIC</span><p>Product-specific fabric, measurements and care information are listed with this release.</p><span>02 / PREORDER PROCESS</span><p>{product.preorder ? "Your selection is sent to BRIPP on WhatsApp. We confirm the order, delivery fee and dispatch window with you before it is accepted." : "Availability and dispatch are confirmed with BRIPP on WhatsApp."}</p></div>
