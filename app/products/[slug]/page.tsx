@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import StoreShell from "@/components/StoreShell";
 import ProductPurchase from "@/components/ProductPurchase";
+import ProductImageGallery from "@/components/ProductImageGallery";
 import { getProduct } from "@/lib/store";
 import { getVisualStudy } from "@/lib/studies";
 
@@ -15,9 +16,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     return <StoreShell>
       <div className="store-breadcrumb"><Link href="/#collection">COLLECTION</Link> / {product.name}</div>
       <section className="product-detail">
-        <div className="product-gallery">
-          {product.images.map((image, index) => <div className="product-gallery-image" key={image}><img src={image} alt={`${product.name} view ${index + 1}`}/></div>)}
-        </div>
+        <ProductImageGallery images={product.images} name={product.name}/>
         <div className="product-detail-copy">
           <span className="store-eyebrow">{product.category} / PREORDER</span>
           <h1>{product.name}</h1>
@@ -34,9 +33,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return <StoreShell>
     <div className="store-breadcrumb"><Link href="/#collection">COLLECTION</Link> / VISUAL STUDY {study!.number}</div>
     <section className="product-detail study-detail">
-      <div className="product-gallery">
-        <div className="product-gallery-image"><img src={study!.image} alt={study!.name + " visual product study"}/></div>
-      </div>
+      <ProductImageGallery images={study!.images} name={study!.name}/>
       <div className="product-detail-copy">
         <span className="store-eyebrow">{study!.tag} / VISUAL STUDY {study!.number}</span>
         <h1>{study!.name}</h1>
