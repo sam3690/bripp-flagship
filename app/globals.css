@@ -2009,7 +2009,7 @@ footer button {
   isolation: isolate;
   color: var(--loader-paper);
   background: #10100f;
-  animation: bripp-loader-exit .55s cubic-bezier(.76,0,.24,1) 1.62s forwards;
+  animation: bripp-loader-exit .65s cubic-bezier(.76,0,.24,1) 3.1s forwards;
 }
 .pixel-loader::before {
   content: "";
