@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
+import PixelLoader from "@/components/PixelLoader";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -97,7 +98,7 @@ export default function Experience() {
     rail.current?.scrollBy({ left: direction * Math.min(460, rail.current.clientWidth * .78), behavior: reduced ? "auto" : "smooth" });
   };
 
-  return <div ref={root} className="site-shell">
+  return <div ref={root} className="site-shell">\n    <PixelLoader />
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
