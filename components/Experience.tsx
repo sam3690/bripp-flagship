@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useStorefront } from "@/components/StorefrontProvider";
+import QuickAddButton from "@/components/QuickAddButton";
+import { VISUAL_STUDIES } from "@/lib/studies";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,18 +22,7 @@ const looks = [
   { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"/12-10-26-BRIPP brand media/BRIPP_Instagram_Feed_1080.png", note:"Familiar forms, seen from another angle." }
 ];
 
-const products = [
-  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"/designpics/IMG_2928.jpeg", tag:"CORE FORMS" },
-  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"/designpics/IMG_2929.jpeg", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"/designpics/IMG_2930.webp", tag:"CORE FORMS" },
-  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"/designpics/IMG_2931.jpeg", tag:"OBJECTS IN MOTION" },
-  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"/designpics/IMG_2932.jpeg", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 006", type:"CORE PIECE", image:"/designpics/IMG_2933.jpeg", tag:"CORE FORMS" },
-  { name:"STUDY / 007", type:"GRAPHIC PIECE", image:"/designpics/IMG_2934.jpeg", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 008", type:"CORE PIECE", image:"/designpics/IMG_2935.jpeg", tag:"CORE FORMS" },
-  { name:"OBJECT / 009", type:"CAPSULE PIECE", image:"/designpics/IMG_2936.jpeg", tag:"OBJECTS IN MOTION" },
-  { name:"STUDY / 010", type:"LIMITED PIECE", image:"/designpics/IMG_2937.jpeg", tag:"GRAPHIC STUDIES" }
-];
+
 
 export default function Experience() {
   const root = useRef<HTMLDivElement>(null);
@@ -169,9 +160,12 @@ export default function Experience() {
         <div className="collection-head"><div><span className="eyebrow">003 / SELECTED PIECES</span><h2>THE<br/><i>COLLECTION.</i></h2></div><p>Objects to wear.<br/>Ideas in physical form.</p></div>
         <div className="collection-toolbar"><span>SCROLL / SWIPE TO EXPLORE</span><div><button onClick={() => moveRail(-1)} aria-label="Scroll products left"><ArrowLeft/></button><button onClick={() => moveRail(1)} aria-label="Scroll products right"><ArrowRight/></button></div></div>
         <div className="product-rail" ref={rail}>
-          {products.map((product, i) => <article className="product-tile" key={product.name}>
-            <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">0{i + 1}</span><span className="product-open">VIEW STUDY ↗</span></div>
-            <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
+          {VISUAL_STUDIES.map((product) => <article className="product-tile" key={product.slug}>
+            <Link className="product-study-link" href={`/products/${product.slug}`} aria-label={`View ${product.name} study`}>
+              <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">{product.number}</span><span className="product-open">VIEW STUDY ↗</span></div>
+              <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
+            </Link>
+            <QuickAddButton slug={product.slug}/>
           </article>)}
         </div>
         <div className="collection-foot"><span>01 — 05 / VISUAL PRODUCT STUDIES</span><span>PRODUCT PHOTOGRAPHY & RELEASE DETAILS COMING SOON</span></div>
