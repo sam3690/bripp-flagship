@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useStorefront } from "@/components/StorefrontProvider";
 import QuickAddButton from "@/components/QuickAddButton";
