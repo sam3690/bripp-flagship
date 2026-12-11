@@ -11,10 +11,20 @@ const PIXELS = Array.from({ length: 96 }, (_, index) => {
   return { index, delay: Math.round(distance * 34 + ((row * 7 + column * 11) % 5) * 22) };
 }).sort((a, b) => a.delay - b.delay);
 
+const SESSION_KEY = "bripp-intro-loader-seen";
+
 export default function PixelLoader() {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    try {
+      if (window.sessionStorage.getItem(SESSION_KEY) === "1") return;
+      window.sessionStorage.setItem(SESSION_KEY, "1");
+    } catch {
+      // If session storage is unavailable, the intro still runs for this visit.
+    }
+
+    setVisible(true);
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const timeout = window.setTimeout(() => setVisible(false), reduced ? 450 : 7300);
     return () => window.clearTimeout(timeout);
@@ -26,11 +36,7 @@ export default function PixelLoader() {
     <div className="pixel-loader" role="status" aria-label="Loading BRIPP">
       <div className="pixel-loader-grid" aria-hidden="true">
         {PIXELS.map(({ index, delay }) => (
-          <span
-            className="pixel-loader-cell"
-            key={index}
-            style={{ "--pixel-delay": `${delay}ms` } as CSSProperties}
-          />
+          <span className="pixel-loader-cell" key={index} style={{ "--pixel-delay": `${delay}ms` } as CSSProperties} />
         ))}
       </div>
       <div className="pixel-loader-content">
