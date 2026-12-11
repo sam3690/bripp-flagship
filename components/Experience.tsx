@@ -80,6 +80,26 @@ export default function Experience() {
           }
         });
       });
+      mm.add("(max-width: 850px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = runwayTrack.current;
+        const section = document.querySelector<HTMLElement>(".runway");
+        if (!track || !section) return;
+        const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => "+=" + distance(),
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: self => setActiveLook(Math.min(looks.length - 1, Math.floor(self.progress * looks.length)))
+          }
+        });
+      });
       gsap.utils.toArray<HTMLElement>(".product-tile").forEach((el, i) => {
         gsap.from(el, { y: 55, opacity: 0, duration: .8, delay: i * .04, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } });
       });
@@ -99,37 +119,10 @@ export default function Experience() {
     rail.current?.scrollBy({ left: direction * Math.min(460, rail.current.clientWidth * .78), behavior: reduced ? "auto" : "smooth" });
   };
   const moveRunway = (direction: number) => {
-    const track = runwayTrack.current;
-    if (!track) return;
-    const slides = Array.from(track.children) as HTMLElement[];
-    const center = track.scrollLeft + track.clientWidth / 2;
-    let current = 0;
-    let nearest = Number.POSITIVE_INFINITY;
-    slides.forEach((slide, index) => {
-      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
-      const distance = Math.abs(slideCenter - center);
-      if (distance < nearest) { nearest = distance; current = index; }
-    });
-    const next = Math.max(0, Math.min(slides.length - 1, current + direction));
-    const target = slides[next];
-    track.scrollTo({
-      left: target.offsetLeft + target.offsetWidth / 2 - track.clientWidth / 2,
-      behavior: reduced ? "auto" : "smooth"
-    });
-    if (next > 0 && next <= looks.length) setActiveLook(next - 1);
-  };
-  const syncRunwayLook = () => {
-    const track = runwayTrack.current;
-    if (!track) return;
-    const center = track.scrollLeft + track.clientWidth / 2;
-    const slides = Array.from(track.children).slice(1, looks.length + 1) as HTMLElement[];
-    let nearestIndex = 0;
-    let nearest = Number.POSITIVE_INFINITY;
-    slides.forEach((slide, index) => {
-      const distance = Math.abs(slide.offsetLeft + slide.offsetWidth / 2 - center);
-      if (distance < nearest) { nearest = distance; nearestIndex = index; }
-    });
-    setActiveLook(nearestIndex);
+    const trigger = ScrollTrigger.getAll().find(item => item.trigger instanceof HTMLElement && item.trigger.classList.contains("runway"));
+    if (!trigger) return;
+    const nextProgress = Math.max(0, Math.min(1, trigger.progress + direction / (looks.length + 2)));
+    window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * nextProgress, behavior: reduced ? "auto" : "smooth" });
   };
 
   return <div ref={root} className="site-shell">\n    <PixelLoader />
@@ -158,7 +151,7 @@ export default function Experience() {
       </section>
 
       <section className="runway" id="runway">
-        <div className="runway-track" ref={runwayTrack} onScroll={syncRunwayLook}>
+        <div className="runway-track" ref={runwayTrack}>
           <article className="runway-intro"><span className="eyebrow">002 / THE BRIPP RUNWAY</span><h2>WALK<br/><i>YOUR OWN.</i></h2><p>Four visual directions.<br/>One independent point of view.</p><span className="runway-hint"><ArrowRight size={15}/> SCROLL TO MOVE THROUGH THE LOOKS</span></article>
           {looks.map((look, i) => <article className="runway-look" key={look.n} aria-label={look.title}>
             <img src={look.image} alt={look.title + " editorial concept image"}/>
