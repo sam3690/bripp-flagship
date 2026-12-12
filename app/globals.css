@@ -3035,9 +3035,20 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
 }
 .cs-brandMark {
   display: block;
-  width: 68px;
-  height: 42px;
+  width: 112px;
+  height: 64px;
+  flex: 0 0 112px;
   text-decoration: none;
+}
+.cs-brandMark img {
+  object-fit: contain;
+}
+@media(max-width:700px) {
+  .cs-brandMark {
+    width: 104px;
+    height: 60px;
+    flex-basis: 104px;
+  }
 }
 .cs-brandMark img {
   display: block;
