@@ -1,28 +1,28 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, ShoppingBag, X } from "lucide-react";
+import Link from "next/link";
+import QuickAddButton from "@/components/QuickAddButton";
+import { VISUAL_STUDIES } from "@/lib/studies";
+import { PRODUCTS } from "@/lib/store";
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Menu, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import Lenis from "lenis";
+import PixelLoader from "@/components/PixelLoader";
+import TransmissionField from "@/components/TransmissionField";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 const looks = [
-  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1800&q=90", note:"A considered uniform. No unnecessary noise." },
-  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=1800&q=90", note:"Graphic expression with a point of view." },
-  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?auto=format&fit=crop&w=1800&q=90", note:"Built for movement. Made to be noticed." },
-  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"https://images.unsplash.com/photo-1520975958225-9e3f4c5b2f2d?auto=format&fit=crop&w=1800&q=90", note:"Familiar forms, seen from another angle." }
+  { n:"01", title:"THE EVERYDAY", line:"CORE FORM / STUDY 001", image:"/12-10-26-BRIPP brand media/BRIPP_Instagram_Feed_1080.png", note:"A considered uniform. No unnecessary noise." },
+  { n:"02", title:"THE OUTSIDER", line:"GRAPHIC STUDIES / STUDY 002", image:"/12-10-26-BRIPP brand media/Gemini_Generated_Image_g6l7dxg6l7dxg6l7 (1).jpeg", note:"Graphic expression with a point of view." },
+  { n:"03", title:"THE AFTER HOURS", line:"OBJECTS IN MOTION / STUDY 003", image:"/12-10-26-BRIPP brand media/Gemini_Generated_Image_ngfp83ngfp83ngfp.jpeg", note:"Built for movement. Made to be noticed." },
+  { n:"04", title:"THE NEW CLASSIC", line:"CORE FORM / STUDY 004", image:"/12-10-26-BRIPP brand media/BRIPP_Instagram_Feed_1080.png", note:"Familiar forms, seen from another angle." }
 ];
 
-const products = [
-  { name:"FORM / 001", type:"HEAVYWEIGHT TEE", image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1000&q=85", tag:"CORE FORMS" },
-  { name:"STUDY / 002", type:"GRAPHIC TEE", image:"https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?auto=format&fit=crop&w=1000&q=85", tag:"GRAPHIC STUDIES" },
-  { name:"FORM / 003", type:"OVERSIZED HOODIE", image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=1000&q=85", tag:"CORE FORMS" },
-  { name:"OBJECT / 004", type:"ZIP HOODIE", image:"https://images.unsplash.com/photo-1578681994506-b8f463449011?auto=format&fit=crop&w=1000&q=85", tag:"OBJECTS IN MOTION" },
-  { name:"STUDY / 005", type:"LIMITED GRAPHIC", image:"https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=1000&q=85", tag:"GRAPHIC STUDIES" }
-];
+
 
 export default function Experience() {
   const root = useRef<HTMLDivElement>(null);
@@ -30,7 +30,7 @@ export default function Experience() {
   const runwayTrack = useRef<HTMLDivElement>(null);
   const [activeLook, setActiveLook] = useState(0);
   const [menu, setMenu] = useState(false);
-  const [bag, setBag] = useState(false);
+  
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -73,6 +73,26 @@ export default function Experience() {
           }
         });
       });
+      mm.add("(max-width: 850px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = runwayTrack.current;
+        const section = document.querySelector<HTMLElement>(".runway");
+        if (!track || !section) return;
+        const distance = () => Math.max(0, track.scrollWidth - section.clientWidth);
+        gsap.to(track, {
+          x: () => -distance(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: section,
+            start: "top top",
+            end: () => "+=" + distance(),
+            pin: true,
+            scrub: 0.8,
+            anticipatePin: 1,
+            invalidateOnRefresh: true,
+            onUpdate: self => setActiveLook(Math.min(looks.length - 1, Math.floor(self.progress * looks.length)))
+          }
+        });
+      });
       gsap.utils.toArray<HTMLElement>(".product-tile").forEach((el, i) => {
         gsap.from(el, { y: 55, opacity: 0, duration: .8, delay: i * .04, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 90%" } });
       });
@@ -86,21 +106,25 @@ export default function Experience() {
   const jump = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
     setMenu(false);
-    setBag(false);
   };
   const moveRail = (direction: number) => {
     rail.current?.scrollBy({ left: direction * Math.min(460, rail.current.clientWidth * .78), behavior: reduced ? "auto" : "smooth" });
   };
+  const moveRunway = (direction: number) => {
+    const trigger = ScrollTrigger.getAll().find(item => item.trigger instanceof HTMLElement && item.trigger.classList.contains("runway"));
+    if (!trigger) return;
+    const nextProgress = Math.max(0, Math.min(1, trigger.progress + direction / (looks.length + 2)));
+    window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * nextProgress, behavior: reduced ? "auto" : "smooth" });
+  };
 
-  return <div ref={root} className="site-shell">
+  return <div ref={root} className="site-shell"><PixelLoader />
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
-      <a className="wordmark" href="#top">BRIPP<span>®</span></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
+      <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
       <nav className="desktop-nav"><button onClick={() => jump("collection")}>COLLECTION</button><button onClick={() => jump("runway")}>THE RUNWAY</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES</button></nav>
-      <div className="nav-actions"><button className="bag-button" onClick={() => setBag(!bag)} aria-label="Open bag"><ShoppingBag size={17}/><sup>00</sup></button><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
+      <div className="nav-actions"><button className="menu-button" onClick={() => setMenu(!menu)}>{menu ? <X/> : <Menu/>}</button></div>
     </header>
     {menu && <div className="menu-overlay"><button onClick={() => jump("collection")}>COLLECTION ↗</button><button onClick={() => jump("runway")}>THE RUNWAY ↗</button><button onClick={() => jump("capsule")}>GRAPHIC STUDIES ↗</button></div>}
-    {bag && <div className="bag-panel"><button className="bag-close" onClick={() => setBag(false)}><X/></button><span className="eyebrow">YOUR SELECTION / 00</span><h3>NOTHING<br/><i>IN HERE.</i></h3><p>Product releases will appear here as collections take shape.</p><button className="text-link" onClick={() => jump("collection")}>EXPLORE THE COLLECTION <ArrowUpRight size={15}/></button></div>}
 
     <main>
       <section className="hero" id="top">
@@ -129,16 +153,19 @@ export default function Experience() {
           </article>)}
           <article className="runway-outro"><span className="eyebrow">THE NEXT CHAPTER IS YOURS</span><h2>FIND<br/><i>YOUR FORM.</i></h2><button className="round-link" onClick={() => jump("collection")}>DISCOVER THE PIECES <ArrowDown size={14}/></button></article>
         </div>
-        <div className="runway-mobile-controls"><span>SWIPE TO EXPLORE</span><div><button onClick={() => moveRail(-1)} aria-label="Previous look"><ArrowLeft/></button><button onClick={() => moveRail(1)} aria-label="Next look"><ArrowRight/></button></div></div>
+        <div className="runway-mobile-controls"><span>SWIPE TO EXPLORE <b>{String(activeLook + 1).padStart(2, "0")}</b> / 04</span><div><button onClick={() => moveRunway(-1)} aria-label="Previous runway slide"><ArrowLeft/></button><button onClick={() => moveRunway(1)} aria-label="Next runway slide"><ArrowRight/></button></div></div>
       </section>
 
       <section className="collection" id="collection">
         <div className="collection-head"><div><span className="eyebrow">003 / SELECTED PIECES</span><h2>THE<br/><i>COLLECTION.</i></h2></div><p>Objects to wear.<br/>Ideas in physical form.</p></div>
         <div className="collection-toolbar"><span>SCROLL / SWIPE TO EXPLORE</span><div><button onClick={() => moveRail(-1)} aria-label="Scroll products left"><ArrowLeft/></button><button onClick={() => moveRail(1)} aria-label="Scroll products right"><ArrowRight/></button></div></div>
         <div className="product-rail" ref={rail}>
-          {products.map((product, i) => <article className="product-tile" key={product.name}>
-            <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">0{i + 1}</span><span className="product-open">VIEW STUDY ↗</span></div>
-            <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
+          {VISUAL_STUDIES.map((product) => <article className="product-tile" key={product.slug}>
+            <Link className="product-study-link" href={`/products/${product.slug}`} aria-label={`View ${product.name} study`}>
+              <div className="product-image"><img src={product.image} alt={product.type + " concept image"}/><span className="product-number">{product.number}</span><span className="product-open">VIEW PIECE ↗</span></div>
+              <div className="product-info"><div><span>{product.tag}</span><h3>{product.name}</h3></div><p>{product.type}</p></div>
+            </Link>
+            <QuickAddButton product={PRODUCTS.find((item) => item.slug === product.slug && item.active)}/>
           </article>)}
         </div>
         <div className="collection-foot"><span>01 — 05 / VISUAL PRODUCT STUDIES</span><span>PRODUCT PHOTOGRAPHY & RELEASE DETAILS COMING SOON</span></div>
@@ -146,7 +173,7 @@ export default function Experience() {
 
       <section className="capsule" id="capsule"><div className="capsule-panel"><div className="capsule-photo"/><div className="capsule-shade"/><div className="capsule-content"><span className="eyebrow">004 / GRAPHIC STUDIES — SERIES 01</span><p>CULTURE. REIMAGINED.</p><h2>BEYOND<br/><i>THE FRAME.</i></h2><div className="capsule-bottom"><p>Limited graphic expressions.<br/>Independent visual worlds.</p><span>CAPSULE SERIES / IN DEVELOPMENT</span></div></div><div className="capsule-stamp">BRIPP<br/>GRAPHIC<br/>STUDIES</div></div><div className="capsule-note"><span>NOT THE WHOLE STORY.</span><p>Graphic capsules are one expression of BRIPP, not the definition of the label. Every release has its own point of view.</p></div></section>
 
-      <section className="closing"><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><h2 className="closing-logo">BRIPP<span>®</span></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
+      <section className="closing"><TransmissionField/><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><span className="closing-signal-hint">MOVE TO DISTORT <i>·</i> CLICK TO TRANSMIT</span><h2 className="closing-logo"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
     </main>
   </div>;
 }
