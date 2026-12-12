@@ -2961,7 +2961,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 30px 4.5vw 52px;
+  padding: 30px 4.5vw 76px;
 }
 .cs-hero:before {
   content: "";
@@ -3034,26 +3034,29 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   z-index: 2;
 }
 .cs-brandMark {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  width: 120px;
-  height: 120px;
-  flex: 0 0 120px;
+  position: relative;
+  display: block;
+  width: 68px;
+  height: 42px;
+  flex: 0 0 68px;
   text-decoration: none;
 }
 .cs-brandMark img {
+  position: absolute;
   display: block;
   width: 120px;
   height: 120px;
+  left: 0;
+  top: 50%;
   object-fit: contain;
   object-position: center;
+  transform: translateY(-50%);
 }
 @media(max-width:700px) {
   .cs-brandMark {
-    width: 92px;
-    height: 92px;
-    flex-basis: 92px;
+    width: 60px;
+    height: 38px;
+    flex-basis: 60px;
   }
   .cs-brandMark img {
     width: 92px;
@@ -3138,7 +3141,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   font: 9px var(--mono);
   letter-spacing: .1em;
 }
-.cs-heroFoot { font-size: 8px; color: #88857e; }
+.cs-heroFoot { font-size: 8px; color: #88857e; transform: translateY(-8px); }
 .cs-footCenter {
   position: absolute;
   left: 50%;
@@ -3153,7 +3156,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-hero {
     height: 100svh;
     min-height: 560px;
-    padding: calc(20px + env(safe-area-inset-top)) 5vw calc(38px + env(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 5vw calc(58px + env(safe-area-inset-bottom));
   }
   .cs-topbar,.cs-heroFoot { gap: 10px; }
   .cs-topMeta { font-size: 7px; }
@@ -3170,7 +3173,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-subline { margin-top: clamp(35px,8vh,62px); align-items: flex-end; gap: 12px; }
   .cs-subline p { font-size: clamp(7px,2.2vw,9px); line-height: 1.7; }
   .cs-scrollCue { font-size: 7px; gap: 9px; white-space: nowrap; }
-  .cs-heroFoot { font-size: 6px; letter-spacing: .08em; }
+  .cs-heroFoot { font-size: 6px; letter-spacing: .08em; transform: translateY(-8px); }
   .cs-footCenter { display: none; }
 }
 @media(max-width:380px) {
