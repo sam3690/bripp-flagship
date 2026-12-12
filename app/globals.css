@@ -3220,3 +3220,137 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-ribbonType { animation: none; }
 }
 
+/* BRIPP portrait responsive refinements */
+/* Portrait tablets: keep the hero centered and scale the headline to the available width. */
+@media (orientation: portrait) and (min-width: 701px) and (max-width: 900px) {
+  .cs-hero {
+    min-height: 760px;
+    padding: 28px 5vw 44px;
+  }
+  .cs-topbar { gap: 16px; }
+  .cs-brandMark { flex-basis: 68px; }
+  .cs-brandMark img { width: 112px; height: 112px; }
+  .cs-topMeta { font-size: 8px; }
+  .cs-center { display: none; }
+  .cs-heroMain {
+    position: absolute;
+    left: 5vw;
+    top: 50%;
+    width: 90%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+  .cs-eyebrowRow {
+    margin-bottom: clamp(24px, 4vh, 38px);
+    font-size: 8px;
+    letter-spacing: .1em;
+  }
+  .cs-title {
+    font-size: clamp(112px, 17vw, 156px);
+    line-height: .76;
+  }
+  .cs-subline { margin-top: clamp(34px, 5vh, 54px); }
+  .cs-heroFoot {
+    left: 5vw;
+    right: 5vw;
+    bottom: 34px;
+  }
+}
+
+/* Portrait phones: use a true centered content area between the header and footer. */
+@media (orientation: portrait) and (max-width: 700px) {
+  .cs-hero {
+    height: 100svh;
+    min-height: 620px;
+    padding: calc(18px + env(safe-area-inset-top)) 5vw calc(28px + env(safe-area-inset-bottom));
+  }
+  .cs-topbar { min-height: 42px; align-items: center; }
+  .cs-topMeta {
+    max-width: 45%;
+    font-size: 7px;
+    line-height: 1.5;
+    letter-spacing: .08em;
+    text-align: right;
+  }
+  .cs-brandMark {
+    width: 60px;
+    height: 42px;
+    flex: 0 0 60px;
+  }
+  .cs-brandMark img { width: 92px; height: 92px; }
+  .cs-heroMain {
+    position: absolute;
+    left: 5vw;
+    top: 50%;
+    width: 90%;
+    margin: 0;
+    transform: translateY(-50%);
+  }
+  .cs-eyebrowRow {
+    align-items: flex-start;
+    margin-bottom: clamp(22px, 4.5vh, 34px);
+    gap: 10px;
+    font-size: clamp(6px, 1.75vw, 8px);
+    line-height: 1.5;
+    letter-spacing: .07em;
+  }
+  .cs-eyebrowRow > span:last-child { text-align: right; }
+  .cs-title {
+    font-size: clamp(58px, 18vw, 112px);
+    line-height: .79;
+    letter-spacing: -.045em;
+  }
+  .cs-title span { white-space: nowrap; }
+  .cs-title span:last-child { padding-right: 0; }
+  .cs-subline {
+    margin-top: clamp(28px, 5vh, 44px);
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .cs-subline p {
+    font-size: clamp(7px, 2vw, 9px);
+    line-height: 1.7;
+    letter-spacing: .055em;
+  }
+  .cs-scrollCue { font-size: 7px; gap: 7px; }
+  .cs-oxideRibbon {
+    top: 48%;
+    left: -42vw;
+    width: 184vw;
+    height: clamp(88px, 25vw, 126px);
+  }
+  .cs-ribbonType {
+    gap: 8vw;
+    font-size: clamp(27px, 7.5vw, 44px);
+  }
+  .cs-heroFoot {
+    left: 5vw;
+    right: 5vw;
+    bottom: max(22px, env(safe-area-inset-bottom));
+    gap: 8px;
+    font-size: 6px;
+    line-height: 1.5;
+    letter-spacing: .065em;
+  }
+  .cs-footCenter { display: none; }
+}
+
+/* Narrow phones: prevent the wordmark and headline from feeling cramped. */
+@media (orientation: portrait) and (max-width: 380px) {
+  .cs-topMeta { font-size: 6px; letter-spacing: .055em; }
+  .cs-title { font-size: clamp(54px, 17.5vw, 66px); }
+  .cs-eyebrowRow { font-size: 6px; letter-spacing: .045em; }
+  .cs-subline { margin-top: 28px; }
+  .cs-subline p { font-size: 7px; }
+  .cs-heroFoot { font-size: 5.5px; }
+}
+
+/* Compact portrait devices: retain the hierarchy without forcing a clipped viewport. */
+@media (orientation: portrait) and (max-height: 680px) and (max-width: 700px) {
+  .cs-hero { min-height: 580px; }
+  .cs-heroMain { top: 51%; }
+  .cs-eyebrowRow { margin-bottom: 18px; }
+  .cs-title { font-size: clamp(54px, 16.5vw, 96px); }
+  .cs-subline { margin-top: 24px; }
+}
+
