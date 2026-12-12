@@ -1,9 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
-const COMING_SOON = process.env.BRIPP_COMING_SOON === "true";
-
 export function proxy(request: NextRequest) {
-  if (!COMING_SOON) return NextResponse.next();
+  if (process.env.BRIPP_COMING_SOON !== "true") return NextResponse.next();
 
   const { pathname } = request.nextUrl;
   if (pathname === "/coming-soon") return NextResponse.next();
