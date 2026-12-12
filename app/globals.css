@@ -3146,7 +3146,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   position: absolute;
   left: 4.5vw;
   right: 4.5vw;
-  bottom: 80px;
+  bottom: 52px;
   transform: none;
   font-size: 8px;
   color: #88857e;
@@ -3185,7 +3185,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-heroFoot {
     left: 5vw;
     right: 5vw;
-    bottom: calc(54px + env(safe-area-inset-bottom));
+    bottom: calc(34px + env(safe-area-inset-bottom));
     font-size: 6px;
     letter-spacing: .08em;
   }
