@@ -1,3 +1,5 @@
+:global(body:has(.stage)) .global-cart-trigger { display: none !important; }
+
 .stage {
   --carbon: #111111;
   --chalk: #eae7df;
