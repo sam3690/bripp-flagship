@@ -10,8 +10,6 @@
   color: var(--chalk);
   font-family: var(--body);
 }
-:global(body:has(.stage)) { background: var(--carbon); }
-:global(body:has(.stage)) .global-cart-trigger { display: none !important; }
 .hero {
   height: 100svh;
   min-height: 620px;
