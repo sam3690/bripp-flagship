@@ -28,7 +28,7 @@ export default function GlobalCartAccess() {
       aria-expanded={cartOpen}
     >
       <ShoppingBag size={19} strokeWidth={1.7}/>
-      <span className="global-cart-count">{String(count).padStart(2, "0")}</span>
+      <span className="global-cart-count" aria-hidden="true">{count}</span>
     </button>
     <CartDrawer open={cartOpen} onClose={closeCart}/>
   </>;

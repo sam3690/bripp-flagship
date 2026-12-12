@@ -22,15 +22,9 @@ export default function PixelLoader() {
     if (started.current) return;
     started.current = true;
 
-    const isLocalDevelopment = process.env.NODE_ENV === "development";
-    const navigationEntry = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
-    const isHardReload = navigationEntry?.type === "reload";
-
     try {
       const alreadySeen = window.sessionStorage.getItem(SESSION_KEY) === "1";
-      // In dev, a genuine browser reload is an intentional way to preview the loader.
-      // Client-side navigation back to home is not a reload and must never replay it.
-      if (alreadySeen && !(isLocalDevelopment && isHardReload)) return;
+      if (alreadySeen) return;
       window.sessionStorage.setItem(SESSION_KEY, "1");
     } catch {
       // If storage is unavailable, show the intro for this mount.

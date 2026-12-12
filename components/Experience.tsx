@@ -117,7 +117,7 @@ export default function Experience() {
     window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * nextProgress, behavior: reduced ? "auto" : "smooth" });
   };
 
-  return <div ref={root} className="site-shell">\n    <PixelLoader />
+  return <div ref={root} className="site-shell"><PixelLoader />
     <div className="grain" aria-hidden="true" />
     <header className="topbar">
       <a className="wordmark" href="#top" aria-label="BRIPP home"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></a><span className="top-meta">INDEPENDENT LABEL / KARACHI</span>
@@ -173,7 +173,7 @@ export default function Experience() {
 
       <section className="capsule" id="capsule"><div className="capsule-panel"><div className="capsule-photo"/><div className="capsule-shade"/><div className="capsule-content"><span className="eyebrow">004 / GRAPHIC STUDIES — SERIES 01</span><p>CULTURE. REIMAGINED.</p><h2>BEYOND<br/><i>THE FRAME.</i></h2><div className="capsule-bottom"><p>Limited graphic expressions.<br/>Independent visual worlds.</p><span>CAPSULE SERIES / IN DEVELOPMENT</span></div></div><div className="capsule-stamp">BRIPP<br/>GRAPHIC<br/>STUDIES</div></div><div className="capsule-note"><span>NOT THE WHOLE STORY.</span><p>Graphic capsules are one expression of BRIPP, not the definition of the label. Every release has its own point of view.</p></div></section>
 
-      <section className="closing"><TransmissionField/><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><span className="closing-signal-hint">MOVE TO DISTORT <i>·</i> CLICK TO TRANSMIT</span><h2 className="closing-logo"><img src="https://raw.githubusercontent.com/sam3690/bripp-flagship/bripp-brand-system-website/12-10-26-BRIPP%20brand%20media/BRIPP%20Logo.png" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
+      <section className="closing"><TransmissionField/><div className="closing-top"><span>BRIPP / END OF TRANSMISSION</span><span>KARACHI — EVERYWHERE</span></div><div className="closing-center"><p>YOUR FORM.<br/>YOUR TERMS.</p><span className="closing-signal-hint">MOVE TO DISTORT <i>·</i> CLICK TO TRANSMIT</span><h2 className="closing-logo"><img src="12-10-26-BRIPP brand media/Untitled design (1)/bripp-logo-1x1.svg" alt="BRIPP" /></h2><a href="https://www.instagram.com/" target="_blank" rel="noreferrer">FOLLOW THE MOVEMENT <ArrowUpRight size={16}/></a></div><footer><span>© BRIPP 2026</span><span>BUILT DIFFERENT.</span><button onClick={() => jump("top")}>BACK TO TOP ↑</button></footer></section>
     </main>
   </div>;
 }
