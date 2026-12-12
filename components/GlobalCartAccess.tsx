@@ -9,13 +9,14 @@ import { useStorefront } from "@/components/StorefrontProvider";
 export default function GlobalCartAccess() {
   const pathname = usePathname();
   const isCheckout = pathname === "/checkout";
+  const isComingSoon = pathname === "/coming-soon";
   const { count, cartOpen, openCart, closeCart } = useStorefront();
 
   useEffect(() => {
-    if (isCheckout) closeCart();
-  }, [isCheckout, closeCart]);
+    if (isCheckout || isComingSoon) closeCart();
+  }, [isCheckout, isComingSoon, closeCart]);
 
-  if (isCheckout) return null;
+  if (isCheckout || isComingSoon) return null;
 
   return <>
     <button
