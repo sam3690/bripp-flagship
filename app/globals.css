@@ -2961,7 +2961,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 30px 4.5vw 28px;
+  padding: 30px 4.5vw 52px;
 }
 .cs-hero:before {
   content: "";
@@ -3153,7 +3153,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-hero {
     height: 100svh;
     min-height: 560px;
-    padding: calc(20px + env(safe-area-inset-top)) 5vw calc(18px + env(safe-area-inset-bottom));
+    padding: calc(20px + env(safe-area-inset-top)) 5vw calc(38px + env(safe-area-inset-bottom));
   }
   .cs-topbar,.cs-heroFoot { gap: 10px; }
   .cs-topMeta { font-size: 7px; }
@@ -3184,7 +3184,7 @@ body:has(.cs-stage) .global-cart-trigger { display: none !important; }
   .cs-heroFoot { font-size: 5.5px; }
 }
 @media(max-height:650px) and (max-width:700px) {
-  .cs-hero { min-height: 100svh; padding-top: 14px; padding-bottom: 12px; }
+  .cs-hero { min-height: 100svh; padding-top: 14px; padding-bottom: calc(28px + env(safe-area-inset-bottom)); }
   .cs-heroMain { transform: none; }
   .cs-eyebrowRow { margin-bottom: 20px; }
   .cs-title { font-size: clamp(58px,16vw,112px); }
